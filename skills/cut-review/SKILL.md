@@ -52,8 +52,8 @@ Default roster: all four at `high`. Arguments from the user replace it.
 | --- | --- | --- |
 | F | Fable | Agent tool, `model: fable`, `effort: high`, background |
 | O | Opus | Agent tool, `model: opus`, `effort: high`, background |
-| S | gpt-6.2-sol | In T3 Code, `delegate_task` with provider `codex`, model `gpt-6.2-sol`, `reasoningEffort: high` and `role: "review"`, with the brief, the snapshot path and the report path `<scratchpad>/cut-review/sol.md` in the task. Elsewhere, `codex exec -m gpt-6.2-sol -c model_reasoning_effort=high -s read-only --ephemeral -C <snapshot> -o <scratchpad>/cut-review/sol.md - < <brief>`, background Bash |
-| A | gpt-6.2-astra | the same with model `gpt-6.2-astra` and `astra.md` |
+| S | Sol | In T3 Code, `delegate_task` with provider `codex`, the Sol model that `other-models.md` names, `reasoningEffort: high` and `role: "review"`, with the brief, the snapshot path and the report path `<scratchpad>/cut-review/sol.md` in the task. Elsewhere, `codex exec -m <that model> -c model_reasoning_effort=high -s read-only --ephemeral -C <snapshot> -o <scratchpad>/cut-review/sol.md - < <brief>`, background Bash |
+| A | Astra | the same with the Astra model that `other-models.md` names and `astra.md` |
 
 Start all four in one response.
 Then tell the user, in one line per reviewer, what runs and where its report goes.
