@@ -1,7 +1,7 @@
 # Upstream
 
 This skill is a changed copy of `technical-writing` from the Cursor pstack plugin, with the `unslop` skill as a reference.
-It is the model-invoked form of `technical-writing` in this repo: the agent starts it before it writes text that people read outside the chat.
+The agent starts it before it writes text that people read outside the chat.
 
 ## Source
 
@@ -16,7 +16,7 @@ It is the model-invoked form of `technical-writing` in this repo: the agent star
 
 ## Local changes
 
-- Name and title: `writing-for-people`, because `technical-writing` in this repo stays user-invoked, as upstream.
+- Name and title: `writing-for-people`, because the copy is model-invoked and covers text that people read, and upstream `technical-writing` is user-invoked.
   The name pairs with Matt Pocock's `writing-for-agents`, which covers text that agents read.
 - Frontmatter: no `disable-model-invocation`, so the agent can start the skill.
   The description names each kind of text that triggers it, design rationales and the text of published HTML pages included.
