@@ -347,23 +347,6 @@ Then invoke:
 /correct
 ```
 
-### technical-writing
-
-A layered standard to write and review docs, RFCs, READMEs, PR descriptions, PR reviews, and commit messages.
-It picks one Diátaxis mode for each document (tutorial, how-to, reference, or explanation), then applies Google developer style, STE rules, and Global English to each sentence.
-Then it applies the `unslop` rules.
-Based on the [Cursor pstack](https://github.com/cursor/plugins/tree/main/pstack) skill (MIT).
-
-```bash
-npx skills@latest add VanTanev/skills --skill technical-writing
-```
-
-Then invoke, with what to write or review:
-
-```
-/technical-writing <task>
-```
-
 ### unslop
 
 A numbered list of AI writing patterns, with the fix for each: filler, AI vocabulary, metaphor nouns, mannered prose, and over-compressed text.
@@ -466,8 +449,10 @@ To start it yourself:
 
 ### writing-for-people
 
-The model-invoked form of `technical-writing`, for text that people read outside the chat: PR bodies in any repository, PR reviews and replies, issues, commit messages, Jira tickets, docs, design rationales, and the text of HTML pages that you publish, such as Artifacts.
-It applies the same layers, checks the text against each `unslop` pattern, then runs a script that finds the faults that a pattern can find.
+A layered standard for text that people read outside the chat: PR bodies in any repository, PR reviews and replies, issues, commit messages, Jira tickets, docs, design rationales, and the text of HTML pages that you publish, such as Artifacts.
+The agent starts it before it writes such text.
+It picks one Diátaxis mode for each document (tutorial, how-to, reference, or explanation), then applies Google developer style, STE rules, and Global English to each sentence.
+Then it checks the text against each `unslop` pattern, then runs a script that finds the faults that a pattern can find.
 The script reports Markdown that renders wrong as an error, and every other finding as a suggestion that the agent applies or keeps on purpose.
 With `--markdown`, the script also finds Markdown that renders wrong and line breaks inside a sentence.
 With `--html`, it checks the text in the markup of an HTML page, and skips the tags, scripts, styles, and code.
