@@ -1,0 +1,5 @@
+interface:
+  display_name: "No Prose"
+  short_description: "Turn agent instructions into checks, and cut the rest by eval"
+policy:
+  allow_implicit_invocation: false

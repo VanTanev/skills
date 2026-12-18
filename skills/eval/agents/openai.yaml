@@ -1,0 +1,3 @@
+interface:
+  display_name: "Eval"
+  short_description: "Test a skill or prompt change against a control, blinded"

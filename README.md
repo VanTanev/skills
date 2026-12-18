@@ -181,6 +181,24 @@ Then invoke:
 /no-comments main
 ```
 
+### no-prose
+
+Audits the agent instructions of a repo: `AGENTS.md`, `CLAUDE.md`, skills, rules, and docs.
+It deletes the claims that repeat the code, and turns each rule that a check could enforce into a type, lint, or test.
+For the text that remains, it runs a blinded eval with the full text, with domain text only, and with almost none, and deletes the text that does not help.
+It asks before the eval, because the eval takes 9 or more agent runs for each task.
+Based on the [Cursor pstack](https://github.com/cursor/plugins/tree/main/pstack) skill (MIT).
+
+```bash
+npx skills@latest add VanTanev/skills --skill no-prose --skill eval
+```
+
+Then invoke:
+
+```
+/no-prose
+```
+
 ### create-verification-skill
 
 Writes a project skill, `verify-<app>`, that starts your app, uses it the way a user does, and records proof of its behavior.
@@ -430,14 +448,33 @@ To start it yourself:
 /benchmark-checklist
 ```
 
+### eval
+
+Decides whether a change to a skill, prompt, agent instructions or model makes agents do better.
+It runs the change and an unchanged control on the same tasks, with candidates that do not know they are tested, and grades blind: automatic checks first, then a judge from another vendor.
+It reads each run's transcript to confirm what the run really opened.
+Based on the [Cursor pstack](https://github.com/cursor/plugins/tree/main/pstack) playbook (MIT).
+
+```bash
+npx skills@latest add VanTanev/skills --skill eval
+```
+
+The agent uses it before it promotes or rejects such a change, and when a hillclimb measures agent behavior.
+To start it yourself:
+
+```
+/eval
+```
+
 ### hillclimb
 
 Improves one measured number in a loop: one change, one measurement, keep or revert.
 It freezes a measurement harness, logs each attempt, and scores a held-out test set one time at the end, so the loop does not fit the data it tunes on.
+When the number is agent behavior, it builds the harness with `eval`.
 Based on the [Cursor pstack](https://github.com/cursor/plugins/tree/main/pstack) playbook (MIT).
 
 ```bash
-npx skills@latest add VanTanev/skills --skill hillclimb --skill benchmark-checklist
+npx skills@latest add VanTanev/skills --skill hillclimb --skill benchmark-checklist --skill eval
 ```
 
 The agent uses it when a metric must improve over many attempts, or when a matcher or ranker needs tuning.
