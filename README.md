@@ -35,35 +35,6 @@ A **model-invoked** skill also runs when the agent finds that the task matches i
 
 ## User-invoked
 
-### build
-
-Implements a spec or tickets, then runs `code-review` and fixes its findings.
-
-```bash
-npx skills@latest add VanTanev/skills --skill build
-```
-
-Then invoke:
-
-```
-/build
-```
-
-### build-spec
-
-Implements a whole spec from `/to-spec` and `/to-tickets` on one integration branch.
-Implementer subagents build the ready tickets in parallel.
-
-```bash
-npx skills@latest add VanTanev/skills --skill build-spec
-```
-
-Run `/setup-matt-pocock-skills` once in the repo, then invoke:
-
-```
-/build-spec
-```
-
 ### expert-test
 
 Tests each decision against the best expert in its field.
@@ -378,22 +349,6 @@ Then invoke, with the text or file to fix:
 
 ```
 /unslop <text or file>
-```
-
-### cut-review
-
-Four models read a PR or diff and propose cuts and design simplifications against the next scope the code must serve, then the agent compiles one verified review as a page.
-Requires the `codex` CLI for two of the reviewers.
-On the `experimental` branch only.
-
-```bash
-npx skills@latest add https://github.com/VanTanev/skills/tree/experimental/skills/cut-review
-```
-
-Then invoke:
-
-```
-/cut-review
 ```
 
 ## Model-invoked
