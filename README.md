@@ -373,6 +373,7 @@ To start it yourself:
 
 Checks a measured number before the agent reports it or acts on it: a speedup, a regression, or an eval score such as precision and recall.
 Before the run, it asks which result would change a decision.
+It also checks that a server the benchmark starts cannot block on unread output or hang on shutdown.
 After the run, it asks what limits the number, whether both sides were tuned, whether errors or skipped work explain it, and whether it repeats.
 Based on the [Cursor pstack](https://github.com/cursor/plugins/tree/main/pstack) skill (MIT).
 
