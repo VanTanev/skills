@@ -30,7 +30,7 @@ The agent starts it before it writes text that people read outside the chat.
 - HTML pages: the bullet on product UI strings adds that the text of a published HTML page, such as an Artifact, is documentation, so the agent does not apply product copy guidelines to it.
 - PR reviews: a new bullet in "Voice and repo specifics" says that a review body states the verdict, the items that block, and answers to the author's questions, and that every other point goes into an inline comment.
 - "Check the text before you publish it": a new section that runs `scripts/check_text.py`.
-  The script finds the unslop and Global English faults that a pattern can find, a colon that joins two clauses included, and with `--markdown`, Markdown that renders wrong and line breaks inside a sentence.
+  The script finds the unslop and Global English faults that a pattern can find, a colon that joins two clauses and negation pivots (`not-just` and `not-about`) included, and with `--markdown`, Markdown that renders wrong and line breaks inside a sentence.
   Only Markdown that renders wrong is an error. Every other finding is a suggestion, because the top rule lets a writer keep a sentence that a rule makes worse.
   With `--html`, it checks the text in the markup of an HTML page, skips the tags, scripts, styles, and code, and keeps the line numbers of the page.
   With `--changed`, it reports only the lines that differ from git `HEAD`, so an edit to an old doc does not rewrite lines that the task did not touch.
