@@ -14,6 +14,7 @@ For a quick ballpark the user asked for, one run is enough. Still check question
 - Write down the claim you expect to make, in the words you would ship ("export is 30% faster at p50 on the 60k-row dataset"). The questions test that sentence.
 - Write down the result that would change a decision, and the noise floor. Stop when the run-to-run spread is larger than the effect.
 - Read the measurement script. Note what it times, counts, and ignores.
+- If the script spawns a local server or worker, send its `stdout` and `stderr` to a file or `DEVNULL`, never to a `PIPE` that nothing reads. A full pipe blocks the process mid-run. On shutdown, escalate `SIGTERM` to `SIGKILL` when the timeout expires.
 - Check the load average with `uptime` and the core count with `nproc`. If the machine is busy, find out what is running. If you cannot stop it, interleave the sides so both see the same noise, and say so in the report.
 
 ## The questions
