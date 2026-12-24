@@ -9,7 +9,7 @@ With --html, it checks the text in the markup of an HTML page, and skips the tag
 and code. Each finding keeps the line number of the page.
 With --changed, it reports only the lines that differ from git HEAD, or every line of a file that
 git does not track.
-Exit 0: no errors. Exit 1: errors. Exit 2: usage.
+Exit 0: no errors (or usage). Exit 1: Markdown errors. Exit 2: bad arguments or unreadable file.
 """
 
 import os
@@ -41,6 +41,25 @@ PROSE_RULES = [
         "plain-word",
         re.compile(r"\b(utiliz\w*|leverag\w*|facilitat\w*|numerous)\b", re.IGNORECASE),
         "use the plain word: use, help, many (unslop 31)",
+    ),
+    (
+        "not-just",
+        re.compile(
+            r"\b(?:(?:it|that)['’]s\s+not|(?:it|this|that)\s+(?:isn['’]t|is\s+not))\s+"
+            r"(?:just|only|merely)\b[^.!?\n]{1,90}\b(?:(?:it|that)['’]s|(?:it|this|that)\s+is|but)\b"
+            r"|\bnot\s+(?:just|only|merely)\b[^.!?\n]{1,80}\b(?:it|that)['’]s\s+(?:a|an|the|about|also|how|what)\b",
+            re.IGNORECASE,
+        ),
+        "negation pivot ('not just X, it's Y'): state the point directly (unslop 9)",
+    ),
+    (
+        "not-about",
+        re.compile(
+            r"\b(?:(?:it|that)['’]s\s+not|(?:this|it|that)\s+(?:isn['’]t|is\s+not)|isn['’]t)\s+"
+            r"about\b[^.!?\n]{1,80}\b(?:(?:it|that)['’]s|(?:it|this|that)\s+is|but)\s+about\b",
+            re.IGNORECASE,
+        ),
+        "negation pivot ('not about X, it's about Y'): state what matters directly (unslop 9)",
     ),
     (
         "filler",
@@ -219,17 +238,43 @@ def changed_lines(path):
     return lines
 
 
+def usage():
+    cmd = os.path.abspath(sys.argv[0]) if sys.argv else "check_text.py"
+    return (
+        f"Usage: python3 {cmd} [--markdown | --html] [--changed] FILE...\n"
+        f"Example: python3 {cmd} --markdown docs/guide.md\n"
+        "Options: --markdown, --html, --changed, --help\n"
+        "Exit 0: no errors (or usage). Exit 1: Markdown errors. Exit 2: bad arguments or unreadable file."
+    )
+
+
 def main(argv):
     flags = {"--markdown", "--html", "--changed"}
+    if not argv or any(arg in ("-h", "--help") for arg in argv):
+        print(usage())
+        return 0
+    unknown = [arg for arg in argv if arg.startswith("-") and arg not in flags]
+    if unknown:
+        print(
+            f"{unknown[0]} is not an option of check_text.py. Options: --markdown, --html, --changed, --help",
+            file=sys.stderr,
+        )
+        return 2
+    if "--markdown" in argv and "--html" in argv:
+        print("Pass either --markdown or --html, not both.", file=sys.stderr)
+        return 2
     paths = [arg for arg in argv if arg not in flags]
-    both_formats = "--markdown" in argv and "--html" in argv
-    if not paths or both_formats or any(path.startswith("-") for path in paths):
-        print(__doc__.strip(), file=sys.stderr)
+    if not paths:
+        print(f"No input file given. Run: python3 {os.path.abspath(sys.argv[0])} --markdown FILE", file=sys.stderr)
         return 2
     errors = 0
     for path in paths:
-        with open(path, encoding="utf-8") as file:
-            lines = file.read().splitlines()
+        try:
+            with open(path, encoding="utf-8") as file:
+                lines = file.read().splitlines()
+        except OSError as exc:
+            print(f"Cannot read {path}: {exc.strerror or exc}. Pass an existing file path.", file=sys.stderr)
+            return 2
         if "--html" in argv:
             lines = page_text(lines)
         findings = list(check_prose(lines))
