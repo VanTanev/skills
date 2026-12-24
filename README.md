@@ -35,35 +35,6 @@ A **model-invoked** skill also runs when the agent finds that the task matches i
 
 ## User-invoked
 
-### build
-
-Implements a spec or tickets with the `risk-first` skill, then runs `code-review` and fixes its findings.
-
-```bash
-npx skills@latest add VanTanev/skills --skill build --skill risk-first
-```
-
-Then invoke:
-
-```
-/build
-```
-
-### build-spec
-
-Implements a whole spec from `/to-spec` and `/to-tickets` on one integration branch.
-Implementer subagents build each ready ticket in parallel with the `risk-first` skill.
-
-```bash
-npx skills@latest add VanTanev/skills --skill build-spec --skill risk-first
-```
-
-Run `/setup-matt-pocock-skills` once in the repo, then invoke:
-
-```
-/build-spec
-```
-
 ### expert-test
 
 Tests each decision against the best expert in its field.
@@ -326,22 +297,6 @@ Then invoke, with the text or file to fix:
 ```
 
 ## Model-invoked
-
-### risk-first
-
-Finds the risks in a change before code: unclear spec lines and likely mistakes.
-It settles each risk with an oracle and proves the result with a check that tells the correct behavior apart from the wrong one.
-
-```bash
-npx skills@latest add VanTanev/skills --skill risk-first
-```
-
-The agent uses it when it implements a spec, ticket, feature, or bug fix.
-To start it yourself:
-
-```
-/risk-first
-```
 
 ### bash
 
