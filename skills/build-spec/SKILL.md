@@ -1,6 +1,6 @@
 ---
 name: build-spec
-description: "Implement the result of /to-spec and /to-tickets in code, building each ticket risk-first."
+description: "Implement the result of /to-spec and /to-tickets in code, one subagent for each ticket."
 disable-model-invocation: true
 metadata:
   opencode/autoinvoke: false
@@ -34,8 +34,9 @@ Stop and ask the user only for an irreversible action, a change of scope or goal
 
 4. Use a fresh **implementer subagent** for each ticket, each in its own worktree on its own branch. Each implementer subagent:
    - confirms its worktree is based on the integration branch before starting, and resets onto it if not;
-   - calls the Skill tool with `risk-first` to build the ticket;
-   - rebases its branch onto the integration branch tip before reporting done with the **account** from `risk-first`.
+   - stops before writing code when the ticket has readings that lead to materially different work, and reports the question with its readings;
+   - builds the ticket, and runs the repository's required checks;
+   - rebases its branch onto the integration branch tip before reporting done with the **account**: the evidence for each acceptance criterion, and each gap and unconfirmed assumption.
 
 5. Once an **implementer subagent** completes, land its work on the integration branch with a **merger subagent**: rebase onto the tip if it moved, then fast-forward. If the implementer reports a question instead, decide it yourself or ask the user, by the rule above, and send the answer to that same subagent.
 
