@@ -31,6 +31,7 @@ All changes let Claude Code, OpenCode, and Codex use the skill without the rest 
 - Decision rule: from `principle-explain-the-number` at `ab1f702`, "Write the decision before you run. Name the result that would change a decision, and the noise floor. Stop when the run-to-run spread is larger than the effect."
   It is a new bullet in "Before you run anything", and one sentence at the start of "Eval results".
   The description says "Use before you run a benchmark or an eval", from that skill's new "Apply before you measure".
+- Spawned processes: a new bullet in "Before you run anything" about unread pipes and shutdown, because a benchmark's `llama-server` deadlocked on a full pipe ([control-plane#360](https://github.com/VanTanev/control-plane/issues/360)).
 - Playbooks: the links to the poteto-mode "Perf issue" and "Hillclimb" playbooks are removed, because this repo does not vendor `poteto-mode`.
 - `agents/openai.yaml`: added, with `interface` only, because the skill is model-invoked.
 - `LICENSE`: added as a byte copy of upstream `pstack/LICENSE` (MIT), to keep the license notice with the copy.
@@ -40,7 +41,7 @@ This is the exact diff of `SKILL.md` from upstream `benchmark-checklist` at the 
 ```diff
 --- a/SKILL.md
 +++ b/SKILL.md
-@@ -1,18 +1,18 @@
+@@ -1,19 +1,20 @@
  ---
  name: benchmark-checklist
 -description: "Vet a perf measurement (limiter, tuning, limits, errors, repeatability, relevance, and whether the work happened) before you report or act on it. Use when you run a benchmark or report a speedup or regression you measured."
@@ -60,9 +61,11 @@ This is the exact diff of `SKILL.md` from upstream `benchmark-checklist` at the 
  - Write down the claim you expect to make, in the words you would ship ("export is 30% faster at p50 on the 60k-row dataset"). The questions test that sentence.
 +- Write down the result that would change a decision, and the noise floor. Stop when the run-to-run spread is larger than the effect.
  - Read the measurement script. Note what it times, counts, and ignores.
++- If the script spawns a local server or worker, send its `stdout` and `stderr` to a file or `DEVNULL`, never to a `PIPE` that nothing reads. A full pipe blocks the process mid-run. On shutdown, escalate `SIGTERM` to `SIGKILL` when the timeout expires.
  - Check the load average with `uptime` and the core count with `nproc`. If the machine is busy, find out what is running. If you cannot stop it, interleave the sides so both see the same noise, and say so in the report.
  
-@@ -33,7 +33,6 @@
+ ## The questions
+@@ -33,7 +34,6 @@
  - Call the verdict inconclusive when you claim a difference but cannot name the limiter, when a side ran untuned, or when you could not check questions 4 and 7. Name the gap.
  - Keep a PR body to one primary number. Put the runs, range, and limiter evidence in a linked artifact or notes file.
  
