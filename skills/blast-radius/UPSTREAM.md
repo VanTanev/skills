@@ -31,12 +31,13 @@ All changes let Claude Code, OpenCode, and Codex run the skill without the rest 
   In T3 Code, the agent starts it with `delegate_task`, because T3 Code shows that child to the user.
   Elsewhere, the agent runs its CLI, with the same commands as `interrogate`.
 - `unslop`: "Write it through `unslop`" becomes "Write it through `unslop` in `references/unslop.md` in this skill's folder".
-  `unslop` is user-invoked, and another skill cannot start it, so `references/unslop.md` is a byte copy of the upstream skill, with its frontmatter.
+  `unslop` is user-invoked, and another skill cannot start it, so `references/unslop.md` is a copy of the upstream skill, with its frontmatter and rule 34 added.
+- Rule 34: added, because rule 32 bans figurative verbs in general and agents still wrote stock figures such as `That changes the picture`.
+  If upstream adds its own rule 34, give this one the next free number, here and in `check_text.py`.
 - `agents/openai.yaml`: added, with `policy.allow_implicit_invocation: false`, the Codex form of the same setting.
 - `LICENSE`: added as a byte copy of upstream `pstack/LICENSE` (MIT), to keep the license notice with the copy.
 
-This is the exact diff of `SKILL.md` from the upstream base to this copy.
-`references/unslop.md` is equal to upstream, so it has no diff.
+This is the exact diff of `SKILL.md` and `references/unslop.md` from the upstream bases to these copies.
 
 ```diff
 --- a/SKILL.md
@@ -83,6 +84,13 @@ This is the exact diff of `SKILL.md` from the upstream base to this copy.
 +Write it through `unslop` in `references/unslop.md` in this skill's folder, cite real code, and strip anything private before it goes anywhere public.
  
  **Reply:** the writeup above, with the one safety fact either proven or marked unproven.
+--- a/references/unslop.md
++++ b/references/unslop.md
+@@ -38,3 +38,4 @@
+ 31. Use the plain word: "use", not "utilize" or "leverage".
+ 32. No metaphor, aphorism, personified code, or figurative verb where a literal phrase exists.
+ 33. Write whole sentences with their articles and verbs. Spell out arrows and abbreviations.
++34. No "it verbs the noun" when the phrase is a stock figure: "That changes the picture", "It earns its place", "This settles the question". State the fact, or delete the sentence when the next one states it. A literal verb and noun is fine: "It deletes the token".
 ```
 
 ## Update procedure
@@ -93,5 +101,5 @@ This is the exact diff of `SKILL.md` from the upstream base to this copy.
    Keep `UPSTREAM.md` and `agents/openai.yaml`.
 3. Re-apply the local changes: in this directory, run `sed -n '/^```diff$/,/^```$/p' UPSTREAM.md | sed '1d;$d' | patch -p1`.
    If a hunk fails, apply that change by hand from the list above.
-4. In this file, replace the diff with the output of `diff -u --label a/SKILL.md --label b/SKILL.md <(git -C <clone> show origin/main:pstack/skills/blast-radius/SKILL.md) SKILL.md`.
+4. In this file, replace the diff with the output of `diff -u --label a/SKILL.md --label b/SKILL.md <(git -C <clone> show origin/main:pstack/skills/blast-radius/SKILL.md) SKILL.md`, then the output of `diff -u --label a/references/unslop.md --label b/references/unslop.md <(git -C <clone> show origin/main:pstack/skills/unslop/SKILL.md) references/unslop.md`.
    Set both bases and "Checked up to" to the new upstream SHA and date.

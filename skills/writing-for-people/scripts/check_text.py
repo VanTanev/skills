@@ -62,6 +62,26 @@ PROSE_RULES = [
         "negation pivot ('not about X, it's about Y'): state what matters directly (unslop 9)",
     ),
     (
+        "stock-figure",
+        # A short list of whole phrases, because "it verbs the noun" is usually literal ("it deletes the token").
+        re.compile(
+            r"\b(?:chang(?:es|ed)\s+the\s+(?:whole\s+)?(?:picture|calculus|equation|game)"
+            r"|settle[sd]\s+the\s+(?:question|matter|debate)"
+            r"|earn(?:s|ed)\s+(?:its|their)\s+(?:place|keep)"
+            r"|close[sd]\s+the\s+loop"
+            r"|(?:tells|told)\s+the\s+(?:whole\s+|full\s+|real\s+)?story"
+            r"|(?:does|did)\s+the\s+heavy\s+lifting"
+            r"|carrie[sd]\s+the\s+(?:weight|load)"
+            r"|move[sd]\s+the\s+needle"
+            r"|raise[sd]\s+the\s+bar"
+            r"|sets\s+the\s+(?:stage|tone)"
+            r"|(?:holds|held)\s+the\s+line"
+            r"|fits\s+the\s+bill)\b",
+            re.IGNORECASE,
+        ),
+        "stock figure: state the fact, or delete the sentence (unslop 34)",
+    ),
+    (
         "filler",
         re.compile(
             r"\b(in order to|due to the fact that|in the event that|it is important to note"

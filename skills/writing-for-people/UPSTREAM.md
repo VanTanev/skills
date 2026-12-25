@@ -23,14 +23,16 @@ The agent starts it before it writes text that people read outside the chat.
 - The intro says to run the check at the end.
 - `unslop`: the "Apply the **unslop** skill" bullet in "Voice and repo specifics" becomes the first step of "Check the text before you publish it".
   The step reads `references/unslop.md` in this skill's folder and ends on a completion criterion, because agents skipped the bullet.
-  `unslop` is user-invoked, and another skill cannot start it, so `references/unslop.md` is a byte copy of the upstream skill, with its frontmatter.
+  `unslop` is user-invoked, and another skill cannot start it, so `references/unslop.md` is a copy of the upstream skill, with its frontmatter and rule 34 added.
   The path is relative to the skill's folder, because Claude Code does not replace a `{SKILLBASE}` placeholder.
+- Rule 34: added, because rule 32 bans figurative verbs in general and agents still wrote stock figures such as `That changes the picture`.
+  If upstream adds its own rule 34, give this one the next free number, here and in `check_text.py`.
 - `swarm`: "swarm logs" becomes "agent logs", because this repo does not vendor `swarm`.
 - Indentation: "Indent code snippets with tabs" becomes "Indent code snippets the way the repo indents its code", because tabs are the rule of the pstack repo, not of every repo.
 - HTML pages: the bullet on product UI strings adds that the text of a published HTML page, such as an Artifact, is documentation, so the agent does not apply product copy guidelines to it.
 - PR reviews: a new bullet in "Voice and repo specifics" says that a review body states the verdict, the items that block, and answers to the author's questions, and that every other point goes into an inline comment.
 - "Check the text before you publish it": a new section that runs `scripts/check_text.py`.
-  The script finds the unslop and Global English faults that a pattern can find, a colon that joins two clauses and negation pivots (`not-just` and `not-about`) included, and with `--markdown`, Markdown that renders wrong and line breaks inside a sentence.
+  The script finds the unslop and Global English faults that a pattern can find, including a colon that joins two clauses, negation pivots (`not-just` and `not-about`), and stock figures (`stock-figure`), and with `--markdown`, Markdown that renders wrong and line breaks inside a sentence.
   Only Markdown that renders wrong is an error. Every other finding is a suggestion, because the top rule lets a writer keep a sentence that a rule makes worse.
   With `--html`, it checks the text in the markup of an HTML page, skips the tags, scripts, styles, and code, and keeps the line numbers of the page.
   With `--changed`, it reports only the lines that differ from git `HEAD`, so an edit to an old doc does not rewrite lines that the task did not touch.
@@ -38,8 +40,7 @@ The agent starts it before it writes text that people read outside the chat.
 - `agents/openai.yaml`: added, with no `policy`, so Codex can start the skill.
 - `LICENSE`: a byte copy of upstream `pstack/LICENSE` (MIT).
 
-This is the exact diff of `SKILL.md` from the upstream base to this copy.
-`references/unslop.md` is equal to upstream, so it has no diff.
+This is the exact diff of `SKILL.md` and `references/unslop.md` from the upstream bases to these copies.
 
 ```diff
 --- a/SKILL.md
@@ -85,6 +86,13 @@ This is the exact diff of `SKILL.md` from the upstream base to this copy.
 +5. Run the script again. The check is done when it exits 0 and you applied or kept each suggestion on purpose.
 +
 +The script finds patterns only. The four layers still need your judgement.
+--- a/references/unslop.md
++++ b/references/unslop.md
+@@ -38,3 +38,4 @@
+ 31. Use the plain word: "use", not "utilize" or "leverage".
+ 32. No metaphor, aphorism, personified code, or figurative verb where a literal phrase exists.
+ 33. Write whole sentences with their articles and verbs. Spell out arrows and abbreviations.
++34. No "it verbs the noun" when the phrase is a stock figure: "That changes the picture", "It earns its place", "This settles the question". State the fact, or delete the sentence when the next one states it. A literal verb and noun is fine: "It deletes the token".
 ```
 
 ## Update procedure
@@ -95,5 +103,5 @@ This is the exact diff of `SKILL.md` from the upstream base to this copy.
    Keep `UPSTREAM.md`, `agents/openai.yaml`, and `scripts/`.
 3. Re-apply the local changes: in this directory, run `sed -n '/^```diff$/,/^```$/p' UPSTREAM.md | sed '1d;$d' | patch -p1`.
    If a hunk fails, apply that change by hand from the list above.
-4. In this file, replace the diff with the output of `diff -u --label a/SKILL.md --label b/SKILL.md <(git -C <clone> show origin/main:pstack/skills/technical-writing/SKILL.md) SKILL.md`.
+4. In this file, replace the diff with the output of `diff -u --label a/SKILL.md --label b/SKILL.md <(git -C <clone> show origin/main:pstack/skills/technical-writing/SKILL.md) SKILL.md`, then the output of `diff -u --label a/references/unslop.md --label b/references/unslop.md <(git -C <clone> show origin/main:pstack/skills/unslop/SKILL.md) references/unslop.md`.
    Set both bases and "Checked up to" to the new upstream SHA and date.
