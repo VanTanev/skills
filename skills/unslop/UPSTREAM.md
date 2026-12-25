@@ -20,10 +20,12 @@ All changes let Claude Code, OpenCode, and Codex run the skill without the rest 
 
 - Frontmatter: keeps `disable-model-invocation: true`, which Claude Code and Cursor read, and adds `metadata.opencode/autoinvoke: false`, the OpenCode form of the same setting.
 - `agents/openai.yaml`: added, with `policy.allow_implicit_invocation: false`, the Codex form of the same setting.
+- Rule 34: added, because rule 32 bans figurative verbs in general and agents still wrote stock figures such as `That changes the picture`.
+  If upstream adds its own rule 34, give this one the next free number, here and in `check_text.py`.
 - `LICENSE`: added as a byte copy of upstream `pstack/LICENSE` (MIT), to keep the license notice with the copy.
 
 Other skills in this repo cannot start `unslop`, because it is user-invoked.
-`blast-radius` and `writing-for-people` read a byte copy of the upstream file in their own `references/unslop.md`, and their `UPSTREAM.md` files keep those copies up to date.
+`blast-radius` and `writing-for-people` read a copy of the upstream file, with rule 34 added, in their own `references/unslop.md`, and their `UPSTREAM.md` files keep those copies up to date.
 
 This is the exact diff of `SKILL.md` from the upstream base to this copy:
 
@@ -39,6 +41,11 @@ This is the exact diff of `SKILL.md` from the upstream base to this copy:
  ---
  
  # Unslop
+@@ -38,3 +40,4 @@
+ 31. Use the plain word: "use", not "utilize" or "leverage".
+ 32. No metaphor, aphorism, personified code, or figurative verb where a literal phrase exists.
+ 33. Write whole sentences with their articles and verbs. Spell out arrows and abbreviations.
++34. No "it verbs the noun" when the phrase is a stock figure: "That changes the picture", "It earns its place", "This settles the question". State the fact, or delete the sentence when the next one states it. A literal verb and noun is fine: "It deletes the token".
 ```
 
 ## Update procedure
@@ -50,4 +57,4 @@ This is the exact diff of `SKILL.md` from the upstream base to this copy:
 3. Re-apply the local changes: in this directory, run `sed -n '/^```diff$/,/^```$/p' UPSTREAM.md | sed '1d;$d' | patch -p1`.
    If a hunk fails, apply that change by hand from the list above.
 4. In this file, replace the diff with the output of `diff -u --label a/SKILL.md --label b/SKILL.md <clone>/pstack/skills/unslop/SKILL.md SKILL.md`, and set "Base" and "Checked up to" to the new upstream SHA and date.
-5. Follow the update procedure of `blast-radius` and `writing-for-people`, so that their copies in `references/unslop.md` stay equal to upstream.
+5. Follow the update procedure of `blast-radius` and `writing-for-people`, so that their copies in `references/unslop.md` stay equal to upstream plus rule 34.
