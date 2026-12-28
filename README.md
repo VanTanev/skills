@@ -409,7 +409,8 @@ To start it yourself:
 ### hillclimb
 
 Improves one measured number in a loop: one change, one measurement, keep or revert.
-It freezes a measurement harness, logs each attempt, and scores a held-out test set one time at the end, so the loop does not fit the data it tunes on.
+It estimates the structural bound, sets a stretch target against that bound, freezes a measurement command, logs each attempt, and scores a held-out test set one time at the end, so the loop does not fit the data it tunes on.
+On plateaus and before stopping, it runs a three-lens blind amnesia pass on a snapshot without git history or attempt logs, and it allows an optional code-only `swarm-research` pass when native reviews stall.
 When the number is agent behavior, it builds the harness with `eval`.
 Based on the [Cursor pstack](https://github.com/cursor/plugins/tree/main/pstack) playbook (MIT).
 
